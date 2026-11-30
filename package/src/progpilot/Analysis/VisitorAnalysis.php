@@ -896,6 +896,14 @@ class VisitorAnalysis
                                 $propertyName
                             );
 
+                            if (empty($defsFound)) {
+                                $originalDef->addType(MyDefinition::TYPE_PROPERTY);
+                                if (HelpersAnalysis::isASource($this->context, $originalDef, null, null)) {
+                                    $originalDef->getCurrentState()->setTainted(true);
+                                    $opInformation["chained_results"][] = $originalDef;
+                                }
+                            }
+
                             foreach ($defsFound as $defFoundArr) {
                                 $defFound = $defFoundArr[0];
                                 $myClassFound = $defFoundArr[1];
