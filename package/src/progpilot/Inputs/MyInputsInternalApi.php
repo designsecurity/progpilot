@@ -310,17 +310,17 @@ class MyInputsInternalApi
                 ) {
                     return $mySource;
                 }
-
+                
                 if (
-                    $mySource->isInstance()
+                    ($mySource->isInstance() || $mySource->getIsObject())
                     && ($myFuncOrDef->isType(MyFunction::TYPE_FUNC_METHOD)
                         || $myFuncOrDef->isType(MyFunction::TYPE_FUNC_STATIC)
                         || $myFuncOrDef->isType(MyDefinition::TYPE_PROPERTY))
                 ) {
                     if (
-                        !is_null($myClass) &&
+                        (!is_null($myClass) &&
                         ($mySource->getInstanceOfName() === $myClass->getName()
-                            || $mySource->getInstanceOfName() === $myClass->getExtendsOf())
+                            || $mySource->getInstanceOfName() === $myClass->getExtendsOf())) || $mySource->getIsObject()
                     ) {
                         return $mySource;
                     }
